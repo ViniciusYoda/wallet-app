@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router';
 
 import VisaPng from '../../../assets/visa.png';
 import BgPng from '../../../assets/addcard.png';
@@ -16,10 +16,9 @@ import {
 } from './styles';
 
 export const AddCartao = () => {
-    const navigation = useNavigation();
 
     const handleAddCartao = () => {
-        navigation.navigate('DetailsCard');
+        router.navigate('/detalhes-cartao');
     }
 
     return (

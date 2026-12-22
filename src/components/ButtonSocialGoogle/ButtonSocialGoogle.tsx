@@ -1,10 +1,10 @@
 import React from "react";
-import { RectButtonProps } from "react-native-gesture-handler";
+import { PressableProps } from "react-native";
 
 import PngGoogle from "../../assets/google.png";
 import { Button, IconeGogle, Title } from "./styles";
 
-interface Props extends RectButtonProps {
+interface Props extends PressableProps {
     title: string
 }
 

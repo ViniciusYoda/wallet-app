@@ -1,5 +1,4 @@
 import React from 'react';
-import { useTheme } from 'styled-components';
 import { AntDesign } from '@expo/vector-icons';
 import {
     ActivityIndicator,
@@ -29,7 +28,6 @@ export function ButtonPersonalizado({
     style,
     ...rest
 }: ButtonProps) {
-    const { COLORS } = useTheme();
     const buttonVariant = variants[variant];
     const buttonStyle = disabled ? buttonVariant.disabled : buttonVariant.enabled;
 
@@ -54,7 +52,7 @@ export function ButtonPersonalizado({
                             }}
                         />
                     )}
-                    <Title color={[buttonStyle.title.color]}>{title}</Title>
+                    <Title style={buttonStyle.title}>{title}</Title>
                 </Content>
             )}
         </Container>

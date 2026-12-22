@@ -1,5 +1,4 @@
 import React from 'react';
-import { View, Text } from 'react-native';
 
 import { GoBack } from '../../../components/GoBack';
 import detailsCardPng from '../../../assets/carddetails.png';

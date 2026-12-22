@@ -1,10 +1,5 @@
-import React from 'react';
+import { Stack } from 'expo-router';
 
-import { AppRoutes } from './app.routes';
-import { AuthRoutes } from './auth.routes';
-
-export const Routes = () => {
-    const user = true;
-
-    return user ? <AppRoutes /> : <AuthRoutes />;
+export function Routes() {
+    return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: 'white' } }} />;
 }

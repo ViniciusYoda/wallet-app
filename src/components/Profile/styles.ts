@@ -1,4 +1,4 @@
-import styled from 'styled-components/native';
+import { styled } from 'styled-components/native';
 
 export const Container = styled.View``;
 
@@ -9,17 +9,9 @@ export const ViewProfile = styled.View`
     margin-top: 15px;
 `;
 
-export const ViewIcon = styled.View.attrs({
-    shadowColor: "#000",
-    shadowOffset: {
-        width: 0,
-        height: 1,
-    },
-    shadowOpacity: 0.30,
-    shadowRadius: 1.00,
-
-    elevation: 3,
-})`
+export const ViewIcon = styled.View`
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.3);
+    elevation: 3;
     width: 50px;
     height: 50px;
     align-items: center;

@@ -1,5 +1,5 @@
-import { Platform, Pressable } from "react-native";
-import styled from 'styled-components/native';
+import { Pressable } from "react-native";
+import { styled } from 'styled-components/native';
 
 export const Container = styled.View`
     width: 100%;
@@ -7,7 +7,6 @@ export const Container = styled.View`
     align-items: center;
     flex-direction: row;
     justify-content: space-between;
-    margin-top: ${Platform.OS === "ios" ? 0 : 25}px;
 `;
 
 export const ContentHeader = styled.View`

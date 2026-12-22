@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Icon from '@expo/vector-icons/Ionicons';
-import { useTheme } from 'styled-components';
+import { useTheme } from 'styled-components/native';
 import { TextInputProps, TouchableOpacity } from 'react-native';
 
 import { Container, InputContainer } from './styles'
@@ -20,7 +20,7 @@ const Input = ({
     iconName,
     iconSize,
     iconColor,
-    secureTextEntry = true,
+    secureTextEntry = false,
     ...rest
 }: InputProps) => {
     const { COLORS } = useTheme();

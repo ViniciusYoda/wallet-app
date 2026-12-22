@@ -1,9 +1,8 @@
-import styled from 'styled-components/native';
+import { styled } from 'styled-components/native';
 import { Fontisto } from '@expo/vector-icons';
-import { RectButton } from 'react-native-gesture-handler';
 import { RFValue } from 'react-native-responsive-fontsize';
 
-export const Button = styled(RectButton)`
+export const Button = styled.Pressable`
     align-items: center;
     flex-direction: row;
     margin-bottom: 16px;

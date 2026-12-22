@@ -7,9 +7,11 @@ import React, {
     useImperativeHandle,
 } from "react";
 import { useField } from "@unform/core";
-import { useTheme } from "styled-components";
+import { useTheme } from "styled-components/native";
 import { Ionicons } from "@expo/vector-icons";
 import { TextInputProps } from "react-native";
+
+import { Container, IConContainer, InputText } from "./styles";
 
 interface InputRef {
     focus(): void;
@@ -26,15 +28,12 @@ interface InputProps extends TextInputProps {
     containerStyle?: { [key: string]: string | number };
 }
 
-import { Container, IConContainer, InputText } from "./styles";
-
 const Input: React.ForwardRefRenderFunction<InputRef, InputProps> = (
     { iconName, name, value, containerStyle, ...rest },
     ref
 ) => {
     const theme = useTheme();
 
-    const [hasError, setHasError] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [isFilled, setIsFilled] = useState(false);
 
@@ -47,13 +46,10 @@ const Input: React.ForwardRefRenderFunction<InputRef, InputProps> = (
     const inputElementRef = useRef<any>(null);
     const inputValueRef = useRef<InputValueReference>({ value: defaultValue });
 
-    useEffect(() => {
-        setHasError(!!error);
-    }, [error]);
+    const hasError = Boolean(error) && !isFocused;
 
     const handleFocus = useCallback(() => {
         setIsFocused(true);
-        setHasError(false);
     }, []);
 
     const handleBlur = useCallback(() => {

@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components/native';
+import { styled, css } from 'styled-components/native';
 import { TextInput, ViewProps } from 'react-native';
 import { RFValue } from 'react-native-responsive-fontsize';
 
@@ -29,7 +29,7 @@ export const IConContainer = styled.View<IContainerProps>`
 
     ${({ isFocused, isFilled }) => (isFocused || isFilled) && css`
         border-bottom-width: ${RFValue(2)}px;
-        border-bottom-color; ${({ theme }) => theme.COLORS.BLUE1};
+        border-bottom-color: ${({ theme }) => theme.COLORS.BLUE1};
     `};
 
     ${({ hasError }) => hasError && css`
@@ -53,7 +53,7 @@ export const InputText = styled(TextInput)<ITextContainerProps>`
 
     ${({ isFocused, isFilled }) => (isFocused || isFilled) && css`
         border-bottom-width: ${RFValue(2)}px;
-        border-bottom-color; ${({ theme }) => theme.COLORS.BLUE1};
+        border-bottom-color: ${({ theme }) => theme.COLORS.BLUE1};
     `};
 
     ${({ hasError }) => hasError && css`

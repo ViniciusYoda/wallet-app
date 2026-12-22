@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text } from 'react-native';
 import { useTheme } from 'styled-components/native';
-import { ArrowCircleUp } from 'phosphor-react-native';
+import { ArrowCircleUpIcon as ArrowCircleUp } from 'phosphor-react-native/src/icons/ArrowCircleUp';
 
-import { new_notifications } from '../../../utils/new_notifications';
 
 import {
     Badge,

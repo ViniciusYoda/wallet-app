@@ -1,15 +1,13 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from 'styled-components/native';
-import { useNavigation } from '@react-navigation/native';
-import {
-    User,
-    CaretRight,
-    BellSimple,
-    Wallet,
-    Password,
-    PhoneCall,
-} from "phosphor-react-native";
+
+import { UserIcon as User } from 'phosphor-react-native/src/icons/User';
+import { CaretRightIcon as CaretRight } from 'phosphor-react-native/src/icons/CaretRight';
+import { BellSimpleIcon as BellSimple } from 'phosphor-react-native/src/icons/BellSimple';
+import { WalletIcon as Wallet } from 'phosphor-react-native/src/icons/Wallet';
+import { PasswordIcon as Password } from 'phosphor-react-native/src/icons/Password';
+import { PhoneCallIcon as PhoneCall } from 'phosphor-react-native/src/icons/PhoneCall';
 
 import {
     Container,
@@ -44,7 +42,6 @@ export const Profile = ({
 }: IProfile) => {
     const { COLORS } = useTheme();
 
-    const navigation = useNavigation();
 
     return (
         <>

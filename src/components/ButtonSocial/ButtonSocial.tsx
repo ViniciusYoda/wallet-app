@@ -1,10 +1,10 @@
 import React from "react";
 import { Fontisto } from '@expo/vector-icons';
-import { RectButtonProps } from "react-native-gesture-handler";
+import { PressableProps } from "react-native";
 
 import { Button, IconFacebook, Title } from "./styles";
 
-interface Props extends RectButtonProps {
+interface Props extends PressableProps {
     title: string;
     iconName: React.ComponentProps<typeof Fontisto>["name"]
 }

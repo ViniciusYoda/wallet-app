@@ -1,7 +1,9 @@
-import 'styled-components'
-import theme from './theme';
+import 'styled-components/native';
+import type theme from './theme';
 
-declare module 'styled-components' {
-    type ThemeType = typeof theme
-    export interface DefaultTheme extends ThemeType { }
+declare module 'styled-components/native' {
+    export interface DefaultTheme {
+        COLORS: typeof theme.COLORS;
+        FONTS: typeof theme.FONTS;
+    }
 }

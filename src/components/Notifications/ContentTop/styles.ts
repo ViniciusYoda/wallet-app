@@ -1,4 +1,4 @@
-import styled from 'styled-components/native';
+import { styled } from 'styled-components/native';
 
 export const ContentFlat = styled.View`
     margin-top: 10px;

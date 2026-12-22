@@ -1,5 +1,7 @@
 import React from 'react';
-import { BellSimpleRinging, ChartBarHorizontal, CurrencyCircleDollar } from 'phosphor-react-native';
+import { BellSimpleRingingIcon as BellSimpleRinging } from 'phosphor-react-native/src/icons/BellSimpleRinging';
+import { ChartBarHorizontalIcon as ChartBarHorizontal } from 'phosphor-react-native/src/icons/ChartBarHorizontal';
+import { CurrencyCircleDollarIcon as CurrencyCircleDollar } from 'phosphor-react-native/src/icons/CurrencyCircleDollar';
 
 import {
     Container,
@@ -7,7 +9,6 @@ import {
     Avatar,
     AppName,
     Status,
-    IconButton,
 } from './styles';
 
 interface IHeader {

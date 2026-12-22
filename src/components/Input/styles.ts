@@ -1,4 +1,4 @@
-import styled from 'styled-components/native';
+import { styled } from 'styled-components/native';
 
 export const Container = styled.View`
     width: 100%;
@@ -13,7 +13,7 @@ export const Container = styled.View`
 `;
 
 export const InputContainer = styled.TextInput`
-    border: 0;
+    border-width: 0px;
     flex: 1;
     height: 50px;
     font-size: 16px;

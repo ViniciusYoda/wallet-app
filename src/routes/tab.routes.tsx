@@ -1,155 +1,46 @@
-import React from 'react';
-import { View, Platform } from 'react-native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { CreditCard, ChartBar, Bell, GearSix } from 'phosphor-react-native';
-
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Tabs } from 'expo-router';
+import { CreditCardIcon as CreditCard } from 'phosphor-react-native/src/icons/CreditCard';
+import { ChartBarIcon as ChartBar } from 'phosphor-react-native/src/icons/ChartBar';
+import { BellIcon as Bell } from 'phosphor-react-native/src/icons/Bell';
+import { GearSixIcon as GearSix } from 'phosphor-react-native/src/icons/GearSix';
 import theme from '../styles/theme';
-import { Settings } from '../screens/Tab/Settings';
-import { Carteira } from '../screens/Tab/Carteira';
-import { Relatorio } from '../screens/Tab/Relatorio';
-import { Notificacao } from '../screens/Tab/Notificacao';
 
-const { Navigator, Screen } = createBottomTabNavigator();
+const tabs = [
+    { name: 'index', title: 'Home', Icon: CreditCard },
+    { name: 'relatorio', title: 'Relatório', Icon: ChartBar },
+    { name: 'notificacao', title: 'Notificação', Icon: Bell },
+    { name: 'configuracoes', title: 'Configuração', Icon: GearSix },
+];
 
-export const TabRoutes = () => {
+export function TabRoutes() {
+    const { bottom } = useSafeAreaInsets();
     return (
-        <Navigator
-            initialRouteName='Carteira'
-            screenOptions={{
-                headerShown: false,
-                tabBarShowLabel: true,
-                tabBarInactiveTintColor: theme.COLORS.GRAY4,
-                tabBarActiveTintColor: theme.COLORS.GRAY1,
-                tabBarStyle: {
-                    paddingBottom: 7,
-                    backgroundColor: theme.COLORS.GRAY6,
-                },
-                tabBarLabelStyle: {
-                    fontSize: 11,
-                    color: theme.COLORS.GRAY3,
-                }
-            }}
-        >
-            <Screen
-                name='Carteira'
-                component={Carteira}
-                options={{
-                    tabBarLabel: 'Home',
-                    tabBarIcon: ({ focused }) => (
-                        <View
-                            style={{
-                                marginTop: 5,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}
-                        >
-                            {focused ? (
-                                <CreditCard
-                                    size={25}
-                                    weight="fill"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            ) : (
-                                <CreditCard
-                                    size={25}
-                                    weight="light"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            )}
-                        </View>
-                    )
-                }}
-            />
-            <Screen
-                name='Relatorio'
-                component={Relatorio}
-                options={{
-                    tabBarLabel: 'Relatório',
-                    tabBarIcon: ({ focused }) => (
-                        <View
-                            style={{
-                                marginTop: 5,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}
-                        >
-                            {focused ? (
-                                <ChartBar
-                                    size={25}
-                                    weight="fill"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            ) : (
-                                <ChartBar
-                                    size={25}
-                                    weight="light"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            )}
-                        </View>
-                    )
-                }}
-            />
-            <Screen
-                name='Notificacao'
-                component={Notificacao}
-                options={{
-                    tabBarLabel: 'Notificação',
-                    tabBarIcon: ({ focused }) => (
-                        <View
-                            style={{
-                                marginTop: 5,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}
-                        >
-                            {focused ? (
-                                <Bell
-                                    size={25}
-                                    weight="fill"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            ) : (
-                                <Bell
-                                    size={25}
-                                    weight="light"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            )}
-                        </View>
-                    )
-                }}
-            />
-            <Screen
-                name='Settings'
-                component={Settings}
-                options={{
-                    tabBarLabel: 'Configuração',
-                    tabBarIcon: ({ focused }) => (
-                        <View
-                            style={{
-                                marginTop: 5,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}
-                        >
-                            {focused ? (
-                                <GearSix
-                                    size={25}
-                                    weight="fill"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            ) : (
-                                <GearSix
-                                    size={25}
-                                    weight="light"
-                                    color={focused ? theme.COLORS.GRAY1 : theme.COLORS.GRAY3}
-                                />
-                            )}
-                        </View>
-                    )
-                }}
-            />
-        </Navigator>
-    )
+        <Tabs screenOptions={{
+            headerShown: false,
+            tabBarInactiveTintColor: theme.COLORS.GRAY3,
+            tabBarActiveTintColor: theme.COLORS.PURPLE_CARD,
+            tabBarStyle: {
+                backgroundColor: theme.COLORS.WHITE,
+                height: 66 + bottom,
+                paddingBottom: 8 + bottom,
+                paddingTop: 4,
+            },
+            tabBarLabelStyle: { fontSize: 11 },
+            sceneStyle: { backgroundColor: theme.COLORS.WHITE },
+        }}>
+            {tabs.map(({ name, title, Icon }) => (
+                <Tabs.Screen
+                    key={name}
+                    name={name}
+                    options={{
+                        title,
+                        tabBarIcon: ({ focused, color }) => (
+                            <Icon size={25} weight={focused ? 'fill' : 'light'} color={typeof color === 'string' ? color : theme.COLORS.GRAY1} />
+                        ),
+                    }}
+                />
+            ))}
+        </Tabs>
+    );
 }
